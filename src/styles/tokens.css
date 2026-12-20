@@ -1,0 +1,163 @@
+/* Design tokens: ink & vellum. Primitive → semantic.
+ *
+ * Composition follows a few Japanese design principles (applied as ideas, not decoration):
+ *  - Ma (interval): space and pause are part of the design, not leftovers. Layout-level gaps
+ *    use the --ma-* scale, kept apart from the small --s-* scale used inside components.
+ *  - Yohaku no bi (beauty of empty space): reading text keeps a short measure, with room around it.
+ *  - Kanso (simplicity): one paper tone, few borders, no decorative shadows.
+ *  - Shibui (understated): muted tints and hairline rules; colour is used to carry meaning.
+ *  - Seijaku (calm): slow, soft motion; nothing jumps, pulses or lifts on hover.
+ *  - Yugen (suggestion): fades at scroll edges hint that more follows instead of announcing it.
+ */
+:root {
+  /* primitives */
+  --ink-950: #0a0f1a;
+  --ink-900: #0f1626;
+  --ink-800: #172036;
+  --ink-700: #243050;
+  --ink-500: #4a5a80;
+  --ink-300: #a8b3cc;
+  --vellum-50: #fdfaf3;
+  --vellum-100: #f6efdf;
+  --vellum-200: #ebdfc4;
+  --vellum-300: #dccba4;
+  --vellum-500: #a8946c;
+  --umber-900: #241d14;
+  --umber-700: #4b4032;
+  --umber-600: #6a5c48;
+  --oxblood-700: #6a1a25;
+  --oxblood-600: #842232;
+  --oxblood-500: #a03042;
+  --gold-600: #96701f;
+  --gold-500: #b8892e;
+  --gold-300: #e2c47c;
+
+  /* semantic */
+  --bg: var(--vellum-100);
+  --surface: var(--vellum-50);
+  --surface-2: #fffdf8;
+  --surface-sunk: var(--vellum-200);
+  --border: #e2d6bc; /* shibui: a hairline, felt more than seen */
+  --border-strong: #c4b18a;
+  --text: var(--umber-900);
+  --text-2: var(--umber-700);
+  --text-3: var(--umber-600);
+  --accent: var(--oxblood-600);
+  --accent-hover: var(--oxblood-700);
+  --accent-soft: #f5e6e3;
+  --highlight: var(--gold-500);
+  --highlight-soft: #f7e9c6;
+  --chrome: var(--ink-900);
+  --chrome-2: var(--ink-800);
+  --chrome-text: #e9e3d4;
+  --chrome-text-2: var(--ink-300);
+  --focus: #2b6cb0;
+  --on-accent: #fff;
+
+  /* confidence */
+  --c-attested: #2d6a57;
+  --c-attested-bg: #dff0e8;
+  --c-consensus: #2b5687;
+  --c-consensus-bg: #e0eaf6;
+  --c-debated: #94590f;
+  --c-debated-bg: #f8ead2;
+  --c-traditional: #6b3f7a;
+  --c-traditional-bg: #efe4f3;
+
+  /* type */
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-read: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.0625rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: clamp(2rem, 3.2vw, 2.9rem);
+
+  /* space, radius, shadow, motion */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --shadow-1: 0 1px 0 rgb(36 29 20 / 0.04);
+  --shadow-2: 0 22px 48px -28px rgb(36 29 20 / 0.42);
+  --shadow-3: 0 24px 60px -12px rgb(10 15 26 / 0.45);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 120ms;
+  --dur-2: 260ms;
+  --dur-3: 560ms;
+  /* seijaku: a soft, unhurried settle */
+  --ease-calm: cubic-bezier(0.33, 0, 0.15, 1);
+  /* ma in time: the pause between items that arrive one after another */
+  --beat: 70ms;
+
+  /* ma: layout intervals (fluid, so small screens are not over-spaced) */
+  --ma-1: clamp(16px, 1.4vw, 20px);
+  --ma-2: clamp(20px, 2.2vw, 32px);
+  --ma-3: clamp(28px, 3.2vw, 48px);
+  --ma-4: clamp(40px, 5vw, 72px);
+  /* yohaku: comfortable line length for reading */
+  --measure: 62ch;
+
+  --topbar-h: 60px;
+  --dock-h: 56px;
+  --dock-open-h: 104px;
+}
+
+
+/* Dark theme: "lamplight". Warm ink paper, soft parchment text, and rose and gold
+   accents lightened so every pairing still meets WCAG AA. It follows the system
+   setting unless the reader picks Light or Dark (data-theme on <html>). */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #15120e;
+  --surface: #1c1813;
+  --surface-2: #221d17;
+  --surface-sunk: #0f0d0a;
+  --border: #2f281f;
+  --border-strong: #4d4233;
+  --text: #ede5d4;
+  --text-2: #cbbfa8;
+  --text-3: #a69a84;
+  --accent: #e4939a;
+  --accent-hover: #efb0b5;
+  --accent-soft: #3a2124;
+  --on-accent: #1a0f10;
+  --highlight: #d9b260;
+  --highlight-soft: #33291a;
+  --chrome: #0b0e15;
+  --chrome-2: #151b28;
+  --focus: #86b3f0;
+  --c-attested: #7cc9ab;
+  --c-attested-bg: #16302a;
+  --c-consensus: #93b9ea;
+  --c-consensus-bg: #172437;
+  --c-debated: #e3ab62;
+  --c-debated-bg: #33250f;
+  --c-traditional: #cba2dc;
+  --c-traditional-bg: #2b1f33;
+  --shadow-1: 0 1px 0 rgb(0 0 0 / 0.3);
+  --shadow-2: 0 22px 48px -24px rgb(0 0 0 / 0.75);
+  --shadow-3: 0 24px 60px -12px rgb(0 0 0 / 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --beat: 0ms;
+  }
+}
