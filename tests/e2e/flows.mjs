@@ -75,6 +75,28 @@ check('a column card opens', (await p.locator('.col-right .card.is-open').count(
 check('no console errors (columns)', p.errors.length === 0, p.errors.slice(0, 2).join(' | '))
 await p.close()
 
+// ---- kings and the reading plan ----
+p = await open(b, { width: 1440, height: 900 })
+await p.goto(BASE + '#/kings'); await wait(p, 1500)
+await p.click('.kb-reign:has-text("Hezekiah")'); await wait(p, 300)
+check('choosing a reign shows its details', (await p.textContent('.kings-detail h2'))?.includes('Hezekiah'))
+check("the choice is in the address", decodeURIComponent(p.url()).includes("sel=k:hezekiah"), p.url())
+const sch = await p.textContent('.kb-reign:has-text("Ahaz")')
+await p.click('.kings-dating .seg-btn:has-text("Thiele")'); await wait(p, 300)
+const tra = await p.textContent('.kb-reign:has-text("Ahaz")')
+check('the chronology switch changes the dates', sch !== tra, `${sch} → ${tra}`)
+await p.goto(BASE + '#/plan'); await wait(p, 1200)
+await p.click('.plan-check >> nth=0'); await wait(p, 200)
+const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('scripture-timeline-prefs')).state.planDone)
+check('marking a step read is saved', saved.length === 1, JSON.stringify(saved))
+await p.click('.plan-progress .btn-primary'); await wait(p, 1500)
+check('Continue opens the next step in the reader', (await p.textContent('.reader-plan'))?.includes('step 2 of'))
+const h0 = await p.textContent('.reader h2')
+await p.click('.reader-plan .btn-primary'); await wait(p, 1200)
+check('the plan bar moves the reader on', (await p.textContent('.reader h2')) !== h0)
+check('no console errors (kings, plan)', p.errors.length === 0, p.errors.slice(0, 2).join(' | '))
+await p.close()
+
 // ---- phone ----
 p = await open(b, { width: 390, height: 844 })
 await p.goto(era); await wait(p, 1800)

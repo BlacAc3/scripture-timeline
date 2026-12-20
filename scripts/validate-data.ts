@@ -11,6 +11,7 @@ import { evidence } from '../src/data/evidence.ts'
 import { sources } from '../src/data/sources.ts'
 import { places } from '../src/data/places.ts'
 import { parseRef, refExists, canon } from '../src/bible/refs.ts'
+import { rulers, rulerById, prophets, anchors, KING_SOURCES } from '../src/data/kings.ts'
 
 const errors: string[] = []
 const err = (m: string) => errors.push(m)
@@ -65,6 +66,35 @@ for (const x of evidence) {
   const w = `evidence ${x.id}`
   checkRange(w, x.date); checkPlace(w, x.place); checkSources(w, x.sources); checkRefs(w, x.refs)
   if (!eraIds.has(x.era)) err(`${w}: unknown era ${x.era}`)
+}
+
+// kings board: refs resolve, ranges sane, reigns in each kingdom run in order without overlapping
+checkSources('kings', KING_SOURCES)
+for (const k of rulers) {
+  const w = `ruler ${k.id}`
+  checkRange(`${w} thiele`, k.thiele); checkRange(`${w} galil`, k.galil); checkRefs(w, k.refs)
+  if (!k.refs.length) err(`${w}: no refs`)
+}
+for (const kingdom of ['judah', 'israel'] as const) {
+  for (const key of ['thiele', 'galil'] as const) {
+    const list = rulers.filter((k) => k.kingdom === kingdom && k.id !== 'tibni')
+    for (let i = 1; i < list.length; i++) {
+      const a = list[i - 1][key], b = list[i][key]
+      if (b.from < a.from) err(`kings ${kingdom}/${key}: ${list[i].id} starts before ${list[i - 1].id}`)
+    }
+  }
+}
+for (const p of prophets) {
+  const w = `prophet ${p.id}`
+  checkRefs(w, [p.ref])
+  for (const u of p.under) if (!rulerById[u]) err(`${w}: unknown ruler ${u}`)
+  if (p.book && !canon.some((b) => b.id === p.book)) err(`${w}: unknown book ${p.book}`)
+}
+for (const a of anchors) {
+  const w = `anchor ${a.id}`
+  checkSources(w, a.sources)
+  for (const u of a.rulers) if (!rulerById[u]) err(`${w}: unknown ruler ${u}`)
+  if (a.evidence && !evidence.some((e) => e.id === a.evidence)) err(`${w}: unknown evidence ${a.evidence}`)
 }
 for (const s of Object.values(sources)) {
   if (s.url && !/^https?:\/\//.test(s.url)) err(`source ${s.id}: bad url`)

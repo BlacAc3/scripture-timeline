@@ -52,3 +52,10 @@ The era page has two layouts. The button beside the theme toggle switches betwee
 - **The timeline dock** is a 56px strip at rest: the year, the era and the colour bands. While it is hovered or focused it grows upward over the page, without moving it, to show the book marks and the legend. Era changes are on the bands and the ←/→ keys, so it has no separate arrow buttons.
 - **On a phone** the top bar is one row: the mark, the three pages and search. Dating, 3D, layout, theme and the tour sit in a settings menu that closes on Escape, an outside tap or a new page.
 - **The tour** has its own text for each layout and scrolls each step's target into view.
+
+## Kings and the reading plan
+
+- **The kings board is a ledger, not a Gantt chart.** Kings dates each king by the other kingdom ("in the twentieth year of Jeroboam…"), so the board does the same: one row per accession, Israel and Judah facing each other, and the prophets as thin pills on the outer edges. Row height grows a little with the years until the next row, so long reigns look long without short ones becoming unreadable (`src/lib/kingsBoard.ts`).
+- **Both chronologies, never one.** The dating control picks Thiele or Galil, and the detail panel always shows both. Ussher-style single dates are not used.
+- **Evidence where it touches the line.** A small marker in the year column shows where an outside record names a king. It leads to the record card, and from there to the artifact in its era.
+- **The plan adds no content.** It is built from the timeline's events and their passages (`src/lib/plan.ts`), so it stays sourced and in step with the eras. Progress is local; there is no account.

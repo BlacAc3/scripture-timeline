@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Crown } from 'lucide-react'
+import { Link } from 'react-router'
 import type { Era } from '../data/types'
 import { eras, eraIndex } from '../lib/data'
 import { fmtRange } from '../lib/years'
@@ -9,6 +10,8 @@ import { reducedMotion } from '../store'
 
 /** The map / river / artifact stage, loaded on demand. Shared by both era layouts. */
 export const Stage = lazy(() => import('./Stage'))
+
+const KINGS_ERAS = new Set(['united', 'divided', 'judah'])
 
 /** The era's title block. `steps` adds previous/next buttons (the columns layout has no other). */
 export function EraHeader({ era, steps = true }: { era: Era; steps?: boolean }) {
@@ -33,6 +36,11 @@ export function EraHeader({ era, steps = true }: { era: Era; steps?: boolean }) 
           <h1 className="era-title">{era.name}</h1>
           <p className="era-tagline">{era.tagline}</p>
           <p className="era-summary">{era.summary}</p>
+          {KINGS_ERAS.has(era.id) && (
+            <Link className="link era-kings-link" to="/kings">
+              <Crown size={14} aria-hidden /> Kings of Israel and Judah, side by side
+            </Link>
+          )}
         </motion.div>
       </AnimatePresence>
       {steps && (

@@ -28,7 +28,7 @@ for (const theme of ['light', 'dark']) {
   await p.close()
 }
 const p = await open(b, { width: 1440, height: 900 })
-for (const r of ['library', 'sources']) { await p.goto(BASE + '#/' + r); await wait(p, 1500); await audit(p, r) }
+for (const r of ['library', 'sources', 'kings', 'plan', 'kings?sel=k:hezekiah']) { await p.goto(BASE + '#/' + r); await wait(p, 1500); await audit(p, r) }
 await p.goto(BASE + '#/era/apostolic'); await wait(p, 1500)
 await p.locator('.scroll-text button.ref').first().click(); await wait(p, 1500)
 await audit(p, 'reader')

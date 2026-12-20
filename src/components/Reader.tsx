@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFocusTrap } from '../lib/useFocusTrap'
 import { motion } from 'motion/react'
-import { ChevronLeft, ChevronRight, X, Clock, ExternalLink, Link2, Check } from 'lucide-react'
+import { ChevronLeft, ChevronRight, X, Clock, ExternalLink, Link2, Check, ListOrdered, MapPin } from 'lucide-react'
 import { parseRef, canon, canonById, inRef, formatRef, type Ref } from '../bible/refs'
 import { loadBook, VERSION_INFO, type Version } from '../bible/loader'
 import { loadNivChapter, nivAvailable, bibleGatewayUrl } from '../bible/niv'
 import { bookById } from '../data/books'
-import { eraById } from '../data/eras'
+import { eraById, eras } from '../data/eras'
+import { planSteps, stepFor, nextUnread } from '../lib/plan'
 import { bookDate, bookEra } from '../lib/data'
 import { fmtRange } from '../lib/years'
 import { useGoEra, useReader } from '../lib/nav'
 import { usePrefs, reducedMotion } from '../store'
+import { Link } from 'react-router'
 
 type Load = { state: 'loading' } | { state: 'ok'; verses: [number, string][] } | { state: 'error'; msg: string } | { state: 'niv-off' }
 
@@ -26,6 +28,8 @@ export function Reader({ refStr }: { refStr: string }) {
   const panel = useRef<HTMLDivElement>(null)
   const [copied, setCopied] = useState(false)
 
+  const planDone = usePrefs((s) => s.planDone)
+  const setPlanStep = usePrefs((s) => s.setPlanStep)
   const cb = ref ? canonById[ref.book] : null
   const book = ref ? bookById[ref.book] : null
 
@@ -86,6 +90,18 @@ export function Reader({ refStr }: { refStr: string }) {
   }
 
   const era = book ? eraById[bookEra(book, dating)] : null
+  const planStep = ref ? stepFor(ref.book, ref.chapter) : undefined
+  const told = ref ? toldIn(ref.book, ref.chapter) : []
+  // a step can hold several passages: walk through them before marking the step read
+  const partIdx = planStep ? Math.max(0, planStep.parsed.findIndex((r) => r.book === ref!.book && ref!.chapter >= r.chapter && ref!.chapter <= r.endChapter)) : 0
+  const nextInStep = planStep?.refs[partIdx + 1]
+  const markAndNext = () => {
+    if (!planStep) return
+    if (nextInStep) return open(nextInStep)
+    setPlanStep(planStep.id, true)
+    const nx = nextUnread([...planDone, planStep.id], planStep.id)
+    if (nx) open(nx.refs[0])
+  }
   const versions: Version[] = ['web', 'kjv', 'niv']
 
   return (
@@ -150,6 +166,30 @@ export function Reader({ refStr }: { refStr: string }) {
               <button className="link" onClick={() => goEra(era.id, `book:${book.id}`, { keepReader: false })}>
                 <span className="era-dot" style={{ background: era.color }} aria-hidden /> Show in {era.name}
               </button>
+              {told.length > 0 && (
+                <div className="reader-told">
+                  <MapPin size={14} aria-hidden />
+                  <span>Tells:</span>
+                  {told.map(({ e, ev }) => (
+                    <button key={ev.id} className="link" onClick={() => goEra(e.id, `event:${ev.id}`, { keepReader: false })}>
+                      <span className="era-dot" style={{ background: e.color }} aria-hidden /> {ev.title}, {fmtRange(ev.date, true)}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+          {planStep && (
+            <div className="reader-plan" role="group" aria-label="Reading plan">
+              <ListOrdered size={14} aria-hidden />
+              <span>
+                <Link to="/plan">Reading plan</Link>, step {planSteps.indexOf(planStep) + 1} of {planSteps.length}: <strong>{planStep.event.title}</strong>
+                {planStep.refs.length > 1 && ` · passage ${partIdx + 1} of ${planStep.refs.length}`}
+                {planDone.includes(planStep.id) && ' · read'}
+              </span>
+              <button className="btn btn-primary" onClick={markAndNext}>
+                {nextInStep ? <>Next: {nextInStep.replace(/-/g, '–')}</> : 'Mark read, go on'} <ChevronRight size={15} aria-hidden />
+              </button>
             </div>
           )}
         </div>
@@ -192,5 +232,19 @@ export function Reader({ refStr }: { refStr: string }) {
         </div>
       </motion.div>
     </>
+  )
+}
+
+/** Timeline events whose passages include this chapter. */
+function toldIn(book: string, chapter: number) {
+  return eras.flatMap((e) =>
+    e.events
+      .filter((ev) =>
+        ev.refs.some((r) => {
+          const p = parseRef(r)
+          return p && p.book === book && chapter >= p.chapter && chapter <= p.endChapter
+        }),
+      )
+      .map((ev) => ({ e, ev })),
   )
 }

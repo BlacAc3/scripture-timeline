@@ -11,6 +11,8 @@ const list: Source[] = [
   { id: 'kitchen', kind: 'scholarship', title: 'On the Reliability of the Old Testament', author: 'K. A. Kitchen', publisher: 'Eerdmans, 2003' },
   { id: 'brown-nt', kind: 'scholarship', title: 'An Introduction to the New Testament', author: 'Raymond E. Brown', publisher: 'Yale (Anchor Bible Reference Library), 1997' },
   { id: 'carson-moo', kind: 'scholarship', title: 'An Introduction to the New Testament (2nd ed.)', author: 'D. A. Carson & Douglas J. Moo', publisher: 'Zondervan, 2005' },
+  { id: 'thiele', kind: 'scholarship', title: 'The Mysterious Numbers of the Hebrew Kings (new rev. ed.)', author: 'Edwin R. Thiele', publisher: 'Zondervan / Kregel, 1983' },
+  { id: 'galil', kind: 'scholarship', title: 'The Chronology of the Kings of Israel and Judah', author: 'Gershon Galil', publisher: 'Brill (Studies in the History and Culture of the Ancient Near East 9), 1996' },
   { id: 'metzger-canon', kind: 'scholarship', title: 'The Canon of the New Testament: Its Origin, Development, and Significance', author: 'Bruce M. Metzger', publisher: 'Oxford University Press, 1987' },
   { id: 'bruce-canon', kind: 'scholarship', title: 'The Canon of Scripture', author: 'F. F. Bruce', publisher: 'IVP, 1988' },
   { id: 'holmes-af', kind: 'scholarship', title: 'The Apostolic Fathers: Greek Texts and English Translations (3rd ed.)', author: 'Michael W. Holmes', publisher: 'Baker Academic, 2007' },
@@ -107,6 +109,9 @@ const list: Source[] = [
   { id: 'wiki-milan', kind: 'reference', title: 'Edict of Milan', publisher: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Edict_of_Milan' },
   { id: 'wiki-constantinople', kind: 'reference', title: 'First Council of Constantinople (381)', publisher: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/First_Council_of_Constantinople' },
   { id: 'wiki-gutenberg-bible', kind: 'reference', title: 'Gutenberg Bible', publisher: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Gutenberg_Bible' },
+  { id: 'wiki-kings', kind: 'reference', title: 'Kings of Israel and Judah — reign tables (Albright, Thiele, Galil) with bibliography', publisher: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Kings_of_Israel_and_Judah' },
+  { id: 'wiki-kurkh', kind: 'reference', title: 'Kurkh Monoliths — overview with bibliography', publisher: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Kurkh_Monoliths' },
+  { id: 'wiki-black-obelisk', kind: 'reference', title: 'Black Obelisk of Shalmaneser III — overview with bibliography', publisher: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Black_Obelisk_of_Shalmaneser_III' },
 ]
 
 export const sources: Record<string, Source> = Object.fromEntries(list.map((s) => [s.id, s]))

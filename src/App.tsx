@@ -11,6 +11,8 @@ import { usePrefs, useUI } from './store'
 
 const Library = lazy(() => import('./components/Library'))
 const SourcesPage = lazy(() => import('./components/SourcesPage'))
+const Kings = lazy(() => import('./components/Kings'))
+const Plan = lazy(() => import('./components/Plan'))
 
 /** /read/John/3/16 → the reader drawer over the passage's era */
 function ReadRedirect() {
@@ -73,6 +75,8 @@ export default function App() {
             <Route path="/era/:eraId" element={<EraView />} />
             <Route path="/library" element={<Library />} />
             <Route path="/sources" element={<SourcesPage />} />
+            <Route path="/kings" element={<Kings />} />
+            <Route path="/plan" element={<Plan />} />
             <Route path="/read/:book/:ch/:v?" element={<ReadRedirect />} />
             <Route path="*" element={<Navigate to="/era/patriarchs" replace />} />
           </Routes>

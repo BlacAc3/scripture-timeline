@@ -33,6 +33,10 @@ interface Prefs {
   setVersion: (v: Version) => void
   setUse3D: (b: boolean) => void
   setTourDone: (b: boolean) => void
+  /** reading-plan steps marked read (ids from lib/plan) */
+  planDone: string[]
+  setPlanStep: (id: string, done: boolean) => void
+  resetPlan: () => void
 }
 
 export const usePrefs = create<Prefs>()(
@@ -50,6 +54,9 @@ export const usePrefs = create<Prefs>()(
       setVersion: (version) => set({ version }),
       setUse3D: (use3D) => set({ use3D }),
       setTourDone: (tourDone) => set({ tourDone }),
+      planDone: [],
+      setPlanStep: (id, done) => set((s) => ({ planDone: done ? [...new Set([...s.planDone, id])] : s.planDone.filter((x) => x !== id) })),
+      resetPlan: () => set({ planDone: [] }),
     }),
     { name: 'scripture-timeline-prefs' },
   ),

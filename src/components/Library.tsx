@@ -1,4 +1,5 @@
-import { BookOpen } from 'lucide-react'
+import { BookOpen, Crown, ListOrdered } from 'lucide-react'
+import { Link } from 'react-router'
 import { books, SECTIONS } from '../data/books'
 import { writings } from '../data/writings'
 import { eraById } from '../data/eras'
@@ -19,6 +20,14 @@ export default function Library() {
         <p>
           All 66 books of the Bible, grouped as they appear in Protestant Bibles, plus the early writings that show how the church read them. Each shows when it was written ({dating} view). Choose a book to see its era, or read it directly.
         </p>
+        <nav className="lib-more" aria-label="Other ways in">
+          <Link className="link" to="/kings">
+            <Crown size={15} aria-hidden /> Kings of Israel and Judah
+          </Link>
+          <Link className="link" to="/plan">
+            <ListOrdered size={15} aria-hidden /> Read the story in historical order
+          </Link>
+        </nav>
       </header>
       {SECTIONS.map((sec) => (
         <section key={sec} className="lib-section">

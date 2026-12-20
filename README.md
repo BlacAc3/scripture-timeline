@@ -11,6 +11,8 @@ An interactive timeline of the Bible and the church, from Abraham (c. 2000 BC) t
 - **Scripture:** the whole Bible is built in. Click any reference, like `Acts 18:12`, to open it in the reader, in the WEB or KJV (or the NIV, see below).
 - **Search:** <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> searches eras, events, books and writings, and every verse.
 - **3D:** a map of places and journeys, a "river of time", and simple models of key artifacts. Switch 3D off in the top bar for a fast 2D map.
+- **Kings of Israel and Judah:** the two royal lines side by side as a ledger, one row per accession, with the prophets who spoke in each reign. Dates follow Thiele (1983) or Galil (1996), switched with the same dating control, and co-regencies are marked. Six records from outside the Bible that name these kings (Kurkh Monolith, Black Obelisk, Mesha and Tel Dan steles, Sennacherib's prism, the Babylonian Chronicle) sit at their year and link to the artifact.
+- **Reading plan:** "Read the story in historical order" walks the timeline's own events, from Abraham to the end of the apostolic age (34 steps), with their passages. Progress is saved in the browser. In the reader, a bar shows the step, steps through its passages and marks it read. The reader also lists the events a chapter tells.
 - **Sources & method:** a page that explains how sure each claim is and lists the full bibliography.
 
 ## Run it
@@ -63,9 +65,10 @@ See [docs/SOURCES_AUDIT.md](docs/SOURCES_AUDIT.md) for the latest link, excerpt 
 
 ```
 src/
-  data/        eras, events, books, writings, evidence, places, sources (typed, hand-researched)
+  data/        eras, events, books, writings, evidence, places, kings, sources (typed, hand-researched)
   bible/       reference parser, text loader, NIV adapter, verse-search worker
-  components/  timeline dock, era view, cards, reader, search, library, sources page, tour
+  components/  timeline dock, era view, cards, reader, search, library, kings, reading plan, sources page, tour
+  lib/         layout logic: event pairing, the kings ledger, the reading plan
   map/         2D map (SVG), pins and routes
   three/       3D scenes (map, river of time, artifacts) and the screen-space label overlay
   styles/      tokens.css (design tokens), app.css
